@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="info"></p>
+    <a href="about.html" target="_blank">go to about</a>
+
+    <script>
+        const cl = console.log;
+
+        let userName = "iAmJhonDoe";
+
+        localStorage.setItem('user',userName);
+        localStorage.setItem('username',"iAmPratiksha");
+        localStorage.setItem('age',40);
+        localStorage.setItem('canSwim',false);
+        localStorage.setItem('email','ijd@gmail.com');
+        localStorage.setItem('nativePlace','Puna');
+        let getItem = localStorage.getItem('username');
+        cl(getItem);
+
+        localStorage.removeItem('email');
+        // localStorage.clear();
+
+
+        let person ={
+            fname : 'May Doe',
+            email : 'imay@gmail.com',
+            contact : 1234456
+        }
+         
+        let userJSON = JSON.stringify(person);
+
+        localStorage.setItem('personInfo',userJSON);
+
+        let userJsObj = JSON.parse(userJSON);
+        cl(userJsObj);
+
+
+        let sci = {
+            fname : 'J.D.Lee',
+            nobel : true,
+            prizeCount : 8
+        }
+
+        let sciJSON = JSON.stringify(sci);
+        
+        localStorage.setItem('sciInfo',sciJSON);
+
+        let sciJsObj = JSON.parse(sciJSON);
+        cl(sciJsObj);
+
+    </script>
+</body>
+</html>
